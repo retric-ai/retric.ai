@@ -1,0 +1,36 @@
+# Scratch proof of #3. It must not merge. A revert commit removes this file.
+# It runs the build steps of pages.yml with no deploy and no write permission.
+name: Scratch proof (must not merge)
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    if: github.head_ref == 'ci/3-update-pages-actions'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read # configure-pages reads the Pages site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: .
+      - name: List the artifact
+        run: |
+          echo "image: ${ImageOS} ${ImageVersion}"
+          echo "artifact members:"
+          tar -tf "$RUNNER_TEMP/artifact.tar" | sort
+      - name: Fail on purpose
+        run: |
+          echo "::error::Scratch proof of #3. This check is red on purpose, so that nothing merges."
+          exit 1
