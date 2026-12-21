@@ -37,8 +37,8 @@ python3 -m http.server 8000   # then open http://localhost:8000
 ```text
 index.html                  single-page site
 404.html                    not-found page
-assets/tokens.css           design tokens, copied from devops-cli src/devops_cli/design/ (do not edit the copied blocks), then the site tokens
-assets/site.css             styles: every color, font, space and radius comes from tokens.css (light/dark via prefers-color-scheme)
+assets/design/              the design base: four token files and phosphor.css, written by `devops design export` (do not edit)
+assets/site.css             the parts that the design base does not give; each color, font and time is a design variable
 assets/favicon.svg          logo mark
 .github/workflows/pages.yml GitHub Pages deployment
 .nojekyll                   stops a Jekyll build if Pages publishes from a branch (the Actions deploy has no Jekyll step)
@@ -49,26 +49,64 @@ sitemap.xml                 sitemap
 
 ## Design
 
-The page uses the Retric design tokens (`assets/tokens.css`) and the faces Source Sans 3, Source Serif 4 and
-Source Code Pro (SIL OFL) from Google Fonts, with the fallback stacks of the tokens. The look is "early web,
-rebuilt": 80s and 90s computer and hacker culture redrawn as vector art. The cards are 90s desktop windows with
-1 px bevels and no shadows. The section labels are shell commands and a man-page header. The contact terminal
-plays a modem handshake, the footer has a webring, 88x31 buttons, a hang-up line and a static `uptime` line,
-and the 404 page dials the missing path and gets `NO CARRIER`.
+The look is the phosphor concept: a terminal session. The light theme is a paper teletype printout with
+green-bar bands and tractor-feed holes. The dark theme is a phosphor CRT with scan lines and a soft glow.
+The theme follows `prefers-color-scheme`.
 
-`color.accent` (petrol teal) is the main accent: links, buttons, focus and the circuit traces. The site token
-`site.secondary` (P3 amber) is the secondary color: the background and wireframe grids (`site.grid`), the
-header and footer rules, the dashed section partitions and the webring frame (`site.rule`). It is decoration
-only, so no text and no control state depends on it.
+The menu bar shows a hot key in brackets for each entry. The hero shows a modem line, a shell prompt and line
+art of a cluster that draws one time. The section labels are shell commands and a man-page header. Each service
+is a numbered card. The steps are in a printout panel. The contact section has a modem with LEDs. The footer
+has 88x31 buttons. The 404 page dials the missing path and gets `NO CARRIER`.
 
-The page is complete with JavaScript off. The script on the main page adds the year and starts the handshake
-animation when the terminal scrolls into view. The script on the 404 page adds the requested path to the dial
-line. The animations start only on page load or when the terminal comes into view, stop in less than 5 seconds,
-and do not run under `prefers-reduced-motion: reduce`. Body text does not move.
+The faces are Source Sans 3, Source Serif 4 and Source Code Pro (SIL OFL) from Google Fonts, with the fallback
+stacks of the design variables.
+
+### Where the CSS comes from
+
+The design base is in [dan-petty/devops-cli](https://github.com/dan-petty/devops-cli). Its command writes the
+five files of `assets/design/`:
+
+```bash
+devops design export --out assets/design
+```
+
+The four `tokens-*.css` files give the design variables. `phosphor.css` gives the `phosphor-` components: menu,
+section rule, man-page header, screen panel, card, link card, steps, facts, button, 88x31 button, 404 panel and
+hero. Each page links the five files in this order: `tokens-base.css`, `tokens-light.css`, `tokens-dark.css`,
+`tokens-dark-explicit.css`, `phosphor.css`. Then it links `assets/site.css`.
+
+Do not edit the files of `assets/design/`. This command finds a file that differs from the design base:
+
+```bash
+devops design export --check --out assets/design
+```
+
+`assets/site.css` holds only the parts that the design base does not give: the page base, the grids, the
+colors of the line art, the modem and the icons. Each color, font and time is a design variable, and it has no
+literal color. Five values are literal, because the design has no variable for them: the width (`18ch`), the
+fluid size (`5vw`) and the letter spacing of the hero heading, the dash pattern of a link in the line art, and
+the opacity of an idle modem LED.
+
+One block of `assets/site.css` holds eight parts of the concept that the design base does not have:
+the icon in a card head, the centered section rule, the logo mark and the accent color on `.ai`, the total in
+the step counter (`[01/03]`), the widths of the 88x31 button, the width and size of the hero heading, the
+padding of the 404 panel, and line art in more than one color.
+[dan-petty/devops-cli#10943](https://github.com/dan-petty/devops-cli/issues/10943) records them. When the
+design base gets one of these parts, delete its rule from the block and use the class of the design base.
+
+Three rules outside that block change a rule of the design base: the padding of `.hero` replaces the padding
+of `.phosphor-hero`, `.buttons li` is a flex box so that an 88x31 button has no line gap below it, and a pod of
+the line art draws in half the time of the other strokes.
+
+### Script and motion
+
+The page is complete with JavaScript off. The script on the main page adds the year and lights the modem LEDs
+when the modem comes into view. The script on the 404 page adds the requested path to the dial line. The
+animations run one time, stop in less than 5 seconds, and do not run under `prefers-reduced-motion: reduce`.
+Body text does not move.
 
 ### When a design token changes
 
-1. Copy the four files from `src/devops_cli/design/` in devops-cli into the copied blocks of `assets/tokens.css`,
-   and write the new commit in its header comment.
+1. Run `devops design export --out assets/design` with the new devops-cli version. Commit the changed files.
 2. Update the copies of token values that cannot read CSS variables: `assets/favicon.svg` (color.accent and
-   color.bg) and the `theme-color` meta tags in `index.html` and `404.html` (`--site-desktop`).
+   color.bg) and the `theme-color` meta tags in `index.html` and `404.html` (color.bg).
