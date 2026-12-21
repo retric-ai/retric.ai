@@ -38,7 +38,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 index.html                  single-page site
 404.html                    not-found page
 assets/design/              the design base: four token files and phosphor.css, written by `devops design export` (do not edit)
-assets/site.css             the parts that the design base does not give; each color, font, space and time is a design variable
+assets/site.css             the parts that the design base does not give; each color, font and time is a design variable
 assets/favicon.svg          logo mark
 .github/workflows/pages.yml GitHub Pages deployment
 .nojekyll                   stops a Jekyll build if Pages publishes from a branch (the Actions deploy has no Jekyll step)
@@ -82,7 +82,10 @@ devops design export --check --out assets/design
 ```
 
 `assets/site.css` holds only the parts that the design base does not give: the page base, the grids, the
-colors of the line art, the modem and the icons. It uses design variables only. It has no literal color.
+colors of the line art, the modem and the icons. Each color, font and time is a design variable, and it has no
+literal color. Five values are literal, because the design has no variable for them: the width (`18ch`), the
+fluid size (`5vw`) and the letter spacing of the hero heading, the dash pattern of a link in the line art, and
+the opacity of an idle modem LED.
 
 One block of `assets/site.css` holds eight parts of the concept that the design base does not have:
 the icon in a card head, the centered section rule, the logo mark and the accent color on `.ai`, the total in
@@ -90,6 +93,10 @@ the step counter (`[01/03]`), the widths of the 88x31 button, the width and size
 padding of the 404 panel, and line art in more than one color.
 [dan-petty/devops-cli#10943](https://github.com/dan-petty/devops-cli/issues/10943) records them. When the
 design base gets one of these parts, delete its rule from the block and use the class of the design base.
+
+Three rules outside that block change a rule of the design base: the padding of `.hero` replaces the padding
+of `.phosphor-hero`, `.buttons li` is a flex box so that an 88x31 button has no line gap below it, and a pod of
+the line art draws in half the time of the other strokes.
 
 ### Script and motion
 

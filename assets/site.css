@@ -6,7 +6,9 @@
  * The base gives the design variables and the `phosphor-` components.
  * Light theme: a paper teletype printout. Dark theme: a phosphor CRT.
  *
- * Each color, font, space, size and time in this file is a design variable.
+ * Each color, font and time in this file is a design variable, and each space but the ones below.
+ * Literal values: the width (18ch), the fluid size (5vw) and the letter spacing of the hero heading,
+ * the dash pattern of a link in the line art, and the opacity of an idle modem LED.
  * The two @media widths are breakpoint.md (40rem) and breakpoint.lg (75rem).
  */
 
