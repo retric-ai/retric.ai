@@ -28,6 +28,16 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      # A browser keeps a file of assets/ for 4 hours, because the CDN sets that time. The commit in
+      # each asset address makes a browser load the assets of this deploy with the page of this deploy.
+      - name: Put the commit of the deploy into each asset address
+        run: |
+          mark="?v=${GITHUB_SHA::12}"
+          sed -i -E 's#((href|src)="/?assets/[^"?]+)"#\1'"${mark}"'"#g' ./*.html
+          if grep -nE '(href|src)="/?assets/[^"]*"' ./*.html | grep -vF "${mark}\""; then
+            echo "::error::An asset link of an HTML page has no commit mark."
+            exit 1
+          fi
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: .

@@ -110,3 +110,11 @@ Body text does not move.
 1. Run `devops design export --out assets/design` with the new devops-cli version. Commit the changed files.
 2. Update the copies of token values that cannot read CSS variables: `assets/favicon.svg` (color.accent and
    color.bg) and the `theme-color` meta tags in `index.html` and `404.html` (color.bg).
+
+### Asset addresses on the deployed site
+
+The CDN tells a browser to keep a file of `assets/` for 4 hours. So that a browser loads the assets of a deploy
+with the page of that deploy, the Pages workflow adds the commit to each asset address of each HTML page of the
+root (`assets/site.css` becomes `assets/site.css?v=<commit>`). The workflow fails when an asset link has no such
+mark. The files in the repository keep the plain addresses, and the local preview needs no step. Do not write a
+query string on an asset link by hand.
