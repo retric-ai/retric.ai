@@ -115,6 +115,10 @@ Body text does not move.
 
 The CDN tells a browser to keep a file of `assets/` for 4 hours. So that a browser loads the assets of a deploy
 with the page of that deploy, the Pages workflow adds the commit to each asset address of each HTML page of the
-root (`assets/site.css` becomes `assets/site.css?v=<commit>`). The workflow fails when an asset link has no such
-mark. The files in the repository keep the plain addresses, and the local preview needs no step. Do not write a
-query string on an asset link by hand.
+root (`assets/site.css` becomes `assets/site.css?v=<commit>`, with the first 12 characters of the commit). The
+workflow fails when an asset link has no such mark. The files in the repository keep the plain addresses, and
+the local preview needs no step.
+
+The step reads only an `href` or `src` attribute in double quotes that starts with `assets/` or `/assets/`.
+Write each asset link in that form. Do not write a query string or a fragment on an asset link by hand: the
+workflow fails on such a link.

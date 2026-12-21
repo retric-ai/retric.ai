@@ -33,8 +33,8 @@ jobs:
       - name: Put the commit of the deploy into each asset address
         run: |
           mark="?v=${GITHUB_SHA::12}"
-          sed -i -E 's#((href|src)="/?assets/[^"?]+)"#\1'"${mark}"'"#g' ./*.html
-          if grep -nE '(href|src)="/?assets/[^"]*"' ./*.html | grep -vF "${mark}\""; then
+          sed -i -E 's~((href|src)="/?assets/[^"?#]+)"~\1'"${mark}"'"~g' ./*.html
+          if grep -onE '(href|src)="/?assets/[^"]*"' ./*.html | grep -vF "${mark}\""; then
             echo "::error::An asset link of an HTML page has no commit mark."
             exit 1
           fi
