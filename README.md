@@ -81,22 +81,26 @@ Do not edit the files of `assets/design/`. This command finds a file that differ
 devops design export --check --out assets/design
 ```
 
+The files of `assets/design/` are the export of devops-cli at commit `b29df26ee`.
+
 `assets/site.css` holds only the parts that the design base does not give: the page base, the grids, the
-colors of the line art, the modem and the icons. Each color, font and time is a design variable, and it has no
-literal color. Five values are literal, because the design has no variable for them: the width (`18ch`), the
-fluid size (`5vw`) and the letter spacing of the hero heading, the dash pattern of a link in the line art, and
-the opacity of an idle modem LED.
+drawing of the logo mark, the dash pattern and the motion of the line art, and the modem.
+Each color, font and time is a design variable, and it has no literal color. Four values are literal, because
+the design has no variable for them: the width (`18ch`) and the fluid size (`5vw`) of the hero heading, the
+dash pattern of a link in the line art, and the opacity of an idle modem LED.
 
-One block of `assets/site.css` holds eight parts of the concept that the design base does not have:
-the icon in a card head, the centered section rule, the logo mark and the accent color on `.ai`, the total in
-the step counter (`[01/03]`), the widths of the 88x31 button, the width and size of the hero heading, the
-padding of the 404 panel, and line art in more than one color.
-[dan-petty/devops-cli#10943](https://github.com/dan-petty/devops-cli/issues/10943) records them. When the
-design base gets one of these parts, delete its rule from the block and use the class of the design base.
+The design base gives these parts of the concept, and the pages use its classes: the icon in a card head
+(`phosphor-card__head`, `phosphor-card__icon`), the centered section rule (`phosphor-rule--center`), the slot
+of the logo mark and the accent color on `.ai` (`phosphor-menu__logo`, `phosphor-menu__accent`), the total in
+the step counter (`phosphor-steps--total`, with `--phosphor-steps-total` on the list), the widths of the 88x31
+button, the padding of the 404 panel, and the colors and fills of the line art (`phosphor-hero__grid`,
+`__muted`, `__accent`, `__face`, `__dot`, `__led`). The `art-` classes that stay in the line art are for its
+motion and for the dash pattern of a link.
 
-Three rules outside that block change a rule of the design base: the padding of `.hero` replaces the padding
-of `.phosphor-hero`, `.buttons li` is a flex box so that an 88x31 button has no line gap below it, and a pod of
-the line art draws in half the time of the other strokes.
+Four rules change a rule of the design base: the padding of `.hero` replaces the padding of `.phosphor-hero`,
+`.buttons li` is a flex box so that an 88x31 button has no line gap below it, a pod of the line art draws in
+half the time of the other strokes, and the hero heading grows with the page width (the design base gives one
+step at 75rem).
 
 ### Script and motion
 
@@ -107,7 +111,8 @@ Body text does not move.
 
 ### When a design token changes
 
-1. Run `devops design export --out assets/design` with the new devops-cli version. Commit the changed files.
+1. Run `devops design export --out assets/design` with the new devops-cli version. Commit the changed files,
+   and write the devops-cli commit in the section "Where the CSS comes from".
 2. Update the copies of token values that cannot read CSS variables: `assets/favicon.svg` (color.accent and
    color.bg) and the `theme-color` meta tags in `index.html` and `404.html` (color.bg).
 

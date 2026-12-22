@@ -7,8 +7,8 @@
  * Light theme: a paper teletype printout. Dark theme: a phosphor CRT.
  *
  * Each color, font and time in this file is a design variable, and each space but the ones below.
- * Literal values: the width (18ch), the fluid size (5vw) and the letter spacing of the hero heading,
- * the dash pattern of a link in the line art, and the opacity of an idle modem LED.
+ * Literal values: the width (18ch) and the fluid size (5vw) of the hero heading, the dash pattern
+ * of a link in the line art, and the opacity of an idle modem LED.
  * The two @media widths are breakpoint.md (40rem) and breakpoint.lg (75rem).
  */
 
@@ -131,6 +131,15 @@ a {
   .hero-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
 }
 
+/*
+ * The heading grows with the page width. The design base gives one step at 75rem, so its heading
+ * is 36 px on each page that is less than 1200 px wide. The width in `ch` follows the fluid size.
+ */
+.phosphor-hero h1 {
+  max-width: 18ch;
+  font-size: clamp(var(--font-size-3xl), 5vw, calc(var(--font-size-3xl) * 1.6));
+}
+
 .eyebrow {
   margin-bottom: var(--space-3);
   color: var(--color-accent);
@@ -244,49 +253,12 @@ a {
 
 .phosphor-not-found .lede { margin-bottom: var(--space-8); }
 
+/* ---------- Drawings of the site ---------- */
+
 /*
- * ---------- Parts of the concept that the design base does not have ----------
- *
- * Issue 10943 of dan-petty/devops-cli records these eight parts:
- * https://github.com/dan-petty/devops-cli/issues/10943
- * When the base gets one of them, delete its rule from this block and use the class
- * of the base.
+ * The design base gives the slot of the logo mark and the colors, the fills and the glow of the
+ * line art. The site gives the drawings.
  */
-
-/* 1. Card head: an icon at the left of the card title. */
-.card-head {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  margin-bottom: var(--space-3);
-}
-.card-head h3 { margin: 0; }
-.icon {
-  flex: none;
-  width: calc(var(--space-6) + var(--space-1));
-  height: calc(var(--space-6) + var(--space-1));
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: var(--chart-stroke-data);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 var(--glow-blur-art) var(--color-glow-art));
-}
-
-/* 2. Centered section rule. */
-.rule-center { text-align: center; }
-.rule-center .phosphor-rule__kicker { left: 50%; transform: translate(-50%, -50%); }
-
-/* 3. Brand: the logo mark, and the accent color on the last part of the name. */
-.brand-tld { color: var(--color-accent); }
-.logo {
-  flex: none;
-  width: calc(var(--space-6) + var(--space-1));
-  height: calc(var(--space-6) + var(--space-1));
-  overflow: visible;
-  fill: none;
-  filter: drop-shadow(0 0 var(--glow-blur-art) var(--color-glow-art));
-}
 .logo-frame { stroke: var(--color-fg); stroke-width: var(--border-width-focus); }
 .logo-r {
   stroke: var(--color-accent);
@@ -294,40 +266,7 @@ a {
   stroke-linejoin: round;
 }
 .logo-cursor { fill: var(--color-phosphor); }
-
-/* 4. Steps: the counter shows the total, [01/03]. */
-.phosphor-steps > li::before {
-  content: "[" counter(phosphor-step, decimal-leading-zero) "/03]";
-  content: "[" counter(phosphor-step, decimal-leading-zero) "/03]" / "";
-}
-
-/* 5. 88x31 button: the width of the mark and the width of a text of two lines. */
-.phosphor-button-88x31__mark { min-width: calc(var(--space-6) + var(--space-1)); }
-.phosphor-button-88x31__text { max-width: calc(var(--space-16) + var(--space-1)); }
-
-/* 6. Hero heading: a short line, and a size that grows with the page width. */
-.phosphor-hero h1 {
-  max-width: 18ch;
-  font-size: clamp(var(--font-size-3xl), 5vw, calc(var(--font-size-3xl) * 1.6));
-  letter-spacing: -0.01em;
-}
-
-/* 7. 404 page: more space above and below the text of the panel. */
-.phosphor-not-found .phosphor-screen { padding-block: var(--space-12); }
-
-/* 8. Line art in more than one color, with filled faces, dots and LEDs. */
-.art-grid { stroke: var(--color-border); stroke-width: var(--chart-stroke-grid); }
-.art-face,
-.art-via,
-.art-led { stroke: none; }
-.art-face { fill: var(--color-screen); }
-.art-edge { stroke: var(--color-fg-muted); }
-.art-cp .art-edge,
-.art-inset { stroke: var(--color-accent); }
-.art-pod .art-edge { stroke: var(--color-phosphor); }
-.art-via { fill: var(--color-phosphor); }
-.art-link { stroke: var(--color-accent); stroke-dasharray: 4 5; }
-.art-led { fill: var(--color-amber); }
+.art-link { stroke-dasharray: 4 5; }
 
 /* ---------- Motion: short, one time, and only when the reader allows it ---------- */
 
