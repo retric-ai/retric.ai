@@ -97,10 +97,11 @@ button, the padding of the 404 panel, and the colors and fills of the line art (
 `__muted`, `__accent`, `__face`, `__dot`, `__led`). The `art-` classes that stay in the line art are for its
 motion and for the dash pattern of a link.
 
-Four rules change a rule of the design base: the padding of `.hero` replaces the padding of `.phosphor-hero`,
+Five rules change a rule of the design base: the padding of `.hero` replaces the padding of `.phosphor-hero`,
 `.buttons li` is a flex box so that an 88x31 button has no line gap below it, a pod of the line art draws in
-half the time of the other strokes, and the hero heading grows with the page width (the design base gives one
-step at 75rem).
+half the time of the other strokes, the hero heading grows with the page width (the design base gives one
+step at 75rem), and the panel of the line art (`.hero-art`) has `space.4` above and below its drawing where a
+screen panel of the design base has `space.6`.
 
 ### Script and motion
 
