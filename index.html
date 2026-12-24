@@ -10,6 +10,12 @@
   <meta property="og:title" content="Retric — DevOps, Cloud & Kubernetes Consulting">
   <meta property="og:description" content="Independent consultancy for cloud infrastructure, Kubernetes platforms, CI/CD and SRE.">
   <meta property="og:url" content="https://retric.ai/">
+  <meta property="og:image" content="https://retric.ai/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Retric: independent DevOps, cloud and Kubernetes consulting. Line art of a cluster on a dark terminal screen.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light dark">
   <!-- theme-color cannot read CSS variables: the values are copies of color.bg (assets/design/tokens-light.css and tokens-dark.css). Change them when that token changes. -->
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -155,7 +161,7 @@
           <article class="phosphor-card">
             <p class="phosphor-card__id" aria-hidden="true">06</p>
             <div class="phosphor-card__head"><svg class="phosphor-card__icon" aria-hidden="true" focusable="false"><use href="#i-chip"/></svg><h3>AI-assisted engineering</h3></div>
-            <p>Bring LLM agents into the delivery workflow safely: multi-persona code review, MCP tool servers, RAG pipelines, and the invariants and tests that keep agents honest.</p>
+            <p>Bring LLM agents into the delivery workflow safely: code review based on scanner findings, MCP tool servers, RAG pipelines, and the invariants and tests that keep agents honest.</p>
             <p class="phosphor-card__tags">LLM agents · MCP · RAG · Python</p>
           </article>
         </div>
@@ -193,31 +199,31 @@
           <p class="phosphor-rule__kicker" aria-hidden="true"><span class="phosphor-rule__prompt">$</span> ls -l ~/src</p>
           <h2 id="work-title">Open source</h2>
         </header>
-        <p class="section-lede">Tools and patterns from real engagements, published for anyone to use.</p>
+        <p class="section-lede">Working tools and patterns, published for anyone to use.</p>
         <div class="grid">
           <a class="phosphor-card phosphor-link-card" href="https://github.com/dan-petty/devops-cli">
             <p class="phosphor-link-card__path" aria-hidden="true"><span class="phosphor-link-card__mode">drwxr-xr-x</span> dan-petty/devops-cli/</p>
             <h3>devops-cli</h3>
-            <p>Workstation CLI for SREs: multi-repo Git, Kubernetes, Argo CD, Grafana and Prometheus workflows plus multi-persona AI code review and an MCP server.</p>
+            <p>Workstation CLI for SREs: multi-repo Git, Kubernetes, Argo CD, Grafana and Prometheus workflows, code review where static scanners find the defects and AI models explain them, and an MCP server.</p>
             <p class="phosphor-card__tags">Python · MCP · Kubernetes</p>
           </a>
-          <a class="phosphor-card phosphor-link-card" href="https://github.com/retric-ai/github-actions">
-            <p class="phosphor-link-card__path" aria-hidden="true"><span class="phosphor-link-card__mode">drwxr-xr-x</span> retric-ai/github-actions/</p>
-            <h3>github-actions</h3>
-            <p>Reusable workflows and composite actions: Python quality gates, CodeQL scanning, releases and Kubernetes tool installs.</p>
+          <a class="phosphor-card phosphor-link-card" href="https://github.com/dan-petty/github-workflows">
+            <p class="phosphor-link-card__path" aria-hidden="true"><span class="phosphor-link-card__mode">drwxr-xr-x</span> dan-petty/github-workflows/</p>
+            <h3>github-workflows</h3>
+            <p>Reusable GitHub Actions workflows and a Copier template for new repositories, with versioned releases.</p>
             <p class="phosphor-card__tags">CI/CD · GitHub Actions</p>
+          </a>
+          <a class="phosphor-card phosphor-link-card" href="https://github.com/dan-petty/infra">
+            <p class="phosphor-link-card__path" aria-hidden="true"><span class="phosphor-link-card__mode">drwxr-xr-x</span> dan-petty/infra/</p>
+            <h3>infra</h3>
+            <p>Infrastructure templates: OpenTofu modules for EKS, AKS, GKE and GitHub, Ansible roles for k3s, Kustomize bases and Helm values, validated in CI.</p>
+            <p class="phosphor-card__tags">OpenTofu · Ansible · Kubernetes</p>
           </a>
           <a class="phosphor-card phosphor-link-card" href="https://github.com/dan-petty/pano-sase-prom-exporter">
             <p class="phosphor-link-card__path" aria-hidden="true"><span class="phosphor-link-card__mode">drwxr-xr-x</span> dan-petty/pano-sase-prom-exporter/</p>
             <h3>pano-sase-prom-exporter</h3>
-            <p>Prometheus exporter for Palo Alto Prisma SASE and SD-WAN: device health, VPN overlay and BGP peers, with Grafana dashboards.</p>
+            <p>Prometheus exporter for Palo Alto Prisma SASE and SD-WAN: device health, VPN overlay and BGP peers, with a Grafana dashboard. Archived, kept as a reference.</p>
             <p class="phosphor-card__tags">Prometheus · Networking</p>
-          </a>
-          <a class="phosphor-card phosphor-link-card" href="https://github.com/dan-petty/sre-api-bootstrap">
-            <p class="phosphor-link-card__path" aria-hidden="true"><span class="phosphor-link-card__mode">drwxr-xr-x</span> dan-petty/sre-api-bootstrap/</p>
-            <h3>sre-api-bootstrap</h3>
-            <p>Service template with Helm charts, IaC and observability wired in from day one: a starting point for a production-ready API.</p>
-            <p class="phosphor-card__tags">SRE · Helm · Observability</p>
           </a>
         </div>
         <p class="more">All repositories on GitHub: <a href="https://github.com/retric-ai">retric-ai</a> · <a href="https://github.com/dan-petty">dan-petty</a></p>
@@ -244,10 +250,11 @@
               special operations — a lesson in building systems that work under pressure and that
               the people running them actually understand.
             </p>
+            <p><a href="https://www.linkedin.com/in/danpetty/">Daniel Petty on LinkedIn</a></p>
           </div>
           <dl class="phosphor-facts">
             <div><dt>20+</dt><dd>years in IT &amp; operations</dd></div>
-            <div><dt>10+</dt><dd>years of DevOps &amp; cloud consulting</dd></div>
+            <div><dt>10+</dt><dd>years of DevOps &amp; cloud engineering</dd></div>
             <div><dt>AWS · GCP</dt><dd>multi-cloud, PCI-aware delivery</dd></div>
             <div><dt>AWS Pro</dt><dd>AWS DevOps Engineer – Professional</dd></div>
           </dl>
