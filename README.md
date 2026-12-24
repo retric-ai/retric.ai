@@ -40,6 +40,7 @@ index.html                  single-page site
 assets/design/              the design base: four token files and phosphor.css, written by `devops design export` (do not edit)
 assets/site.css             the parts that the design base does not give; each color, font and time is a design variable
 assets/favicon.svg          logo mark
+assets/og-image.png         link preview image, 1200x630
 .github/workflows/pages.yml GitHub Pages deployment
 .nojekyll                   stops a Jekyll build if Pages publishes from a branch (the Actions deploy has no Jekyll step)
 CNAME                       custom domain for GitHub Pages
@@ -109,6 +110,15 @@ The page is complete with JavaScript off. The script on the main page adds the y
 when the modem comes into view. The script on the 404 page adds the requested path to the dial line. The
 animations run one time, stop in less than 5 seconds, and do not run under `prefers-reduced-motion: reduce`.
 Body text does not move.
+
+### Link preview image
+
+`assets/og-image.png` is the image that a chat or a social network shows for a link to the site. It is a picture of
+1200x630 pixels in the dark theme. It shows the logo mark, the name, one line of text and the line art of the hero.
+The `og:image` tags in `index.html` give its full address, its size and its text alternative.
+
+The Pages workflow adds no commit mark to this address. When the picture changes, give the file a new name and
+change `og:image`, because sites and the CDN keep the old picture.
 
 ### When a design token changes
 
